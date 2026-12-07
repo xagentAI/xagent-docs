@@ -11,6 +11,17 @@ const localizedRoutes = new Map<string, Set<string>>(
 )
 
 export function proxy(request: NextRequest) {
+  if (
+    [
+      '/en/litepaper/X-Agent-Micar-Whitepaper',
+      '/litepaper/X-Agent-Micar-Whitepaper'
+    ].includes(request.nextUrl.pathname)
+  ) {
+    const url = request.nextUrl.clone()
+    url.pathname = '/litepaper/X-Agent-Micar-Whitepaper.xhtml'
+    return NextResponse.redirect(url, 308)
+  }
+
   const cookieLocale = request.cookies.get('NEXT_LOCALE')?.value
   if (cookieLocale && !Object.hasOwn(localeRoutes, cookieLocale)) {
     // Nextra uses this value in a redirect URL; only supported locale names are safe.

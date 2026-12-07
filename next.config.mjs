@@ -36,6 +36,21 @@ export default withNextra({
   async headers() {
     return [
       {
+        source: '/litepaper/X-Agent-Micar-Whitepaper.xhtml',
+        locale: false,
+        headers: [
+          {
+            key: 'Content-Type',
+            value: 'application/xhtml+xml; charset=utf-8'
+          },
+          {
+            key: 'Content-Disposition',
+            value: 'attachment; filename="X-Agent-Micar-Whitepaper.xhtml"'
+          },
+          { key: 'X-Content-Type-Options', value: 'nosniff' }
+        ]
+      },
+      {
         source: '/audits/PeckShield-Audit-Report-ERC20-XAgentToken-v1.0.pdf',
         locale: false,
         headers: [

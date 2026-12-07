@@ -1,4 +1,14 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 # Static public files are served by Netlify's CDN, bypassing Next.js headers.
+[[headers]]
+for = "/litepaper/X-Agent-Micar-Whitepaper.xhtml"
+
+[headers.values]
+Content-Type = "application/xhtml+xml; charset=utf-8"
+Content-Disposition = 'attachment; filename="X-Agent-Micar-Whitepaper.xhtml"'
+X-Content-Type-Options = "nosniff"
+
 [[headers]]
 for = "/audits/PeckShield-Audit-Report-ERC20-XAgentToken-v1.0.pdf"
 
