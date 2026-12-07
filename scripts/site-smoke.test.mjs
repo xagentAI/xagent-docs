@@ -194,6 +194,46 @@ test('audit download serves the exact original PDF as an attachment', async () =
   )
 })
 
+test('the English Litepaper links to the MiCAR XHTML download', async () => {
+  const response = await request('/en/litepaper')
+  assert.equal(response.status, 200)
+  const html = await response.text()
+  assert.match(html, /href="\/litepaper\/X-Agent-Micar-Whitepaper\.xhtml"/)
+  assert.match(html, /Download the X-Agent MiCAR Whitepaper \(XHTML\)/)
+})
+
+for (const prefix of ['/en/litepaper', '/litepaper']) {
+  test(`the existing MiCAR URL resolves to XHTML: ${prefix}`, async () => {
+    const response = await request(`${prefix}/X-Agent-Micar-Whitepaper`, {
+      headers: { cookie: 'NEXT_LOCALE=ko', 'accept-language': 'ja' }
+    })
+    assert.equal(response.status, 308)
+    assert.equal(
+      new URL(response.headers.get('location'), baseUrl).pathname,
+      '/litepaper/X-Agent-Micar-Whitepaper.xhtml'
+    )
+  })
+}
+
+test('MiCAR download preserves the original XHTML and iXBRL bytes', async () => {
+  const response = await request('/litepaper/X-Agent-Micar-Whitepaper.xhtml')
+  assert.equal(response.status, 200)
+  assert.match(
+    response.headers.get('content-type'),
+    /^application\/xhtml\+xml(?:;\s*charset=utf-8)?$/i
+  )
+  assert.equal(
+    response.headers.get('content-disposition'),
+    'attachment; filename="X-Agent-Micar-Whitepaper.xhtml"'
+  )
+  assert.equal(response.headers.get('x-content-type-options'), 'nosniff')
+  const data = Buffer.from(await response.arrayBuffer())
+  assert.equal(
+    createHash('sha256').update(data).digest('hex'),
+    '03ee5c9bd3f486503e748720039045027b52701d9f47cd208204473916423bca'
+  )
+})
+
 for (const path of [
   '/brand/x-agent-logo-pack.zip',
   '/brand/x-agent-social-banner-1500x500.jpeg',
